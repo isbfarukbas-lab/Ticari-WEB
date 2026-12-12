@@ -4,7 +4,11 @@ import { CustomerStore } from './components/CustomerStore';
 import { CustomerCartDrawer } from './components/CustomerCartDrawer';
 import { CustomerTrustSection } from './components/CustomerTrustSection';
 import { CustomerFooter } from './components/CustomerFooter';
+import { ComingSoonOverlay } from './components/ComingSoonOverlay';
 import type { LegalTabKey } from './components/CustomerLegalModal';
+
+// Set to false when ready to remove the full-screen "ÇOK YAKINDA" blur overlay
+const COMING_SOON_OVERLAY_ENABLED = true;
 
 // Lazy-loaded heavy routes & modals so storefront visitors download ~50% less initial JS
 const CustomerLandingPage = lazy(() =>
@@ -1206,7 +1210,14 @@ export const App: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#FBFBFC] text-[#0A0A0B] flex flex-col font-sans selection:bg-[#0A0A0B] selection:text-white">
+    <>
+      {COMING_SOON_OVERLAY_ENABLED && <ComingSoonOverlay />}
+      <div
+        aria-hidden={COMING_SOON_OVERLAY_ENABLED || undefined}
+        className={`min-h-screen bg-[#FBFBFC] text-[#0A0A0B] flex flex-col font-sans selection:bg-[#0A0A0B] selection:text-white ${
+          COMING_SOON_OVERLAY_ENABLED ? 'pointer-events-none select-none' : ''
+        }`}
+      >
       
       {/* Header */}
       <div className="sticky top-0 z-40 print:hidden">
@@ -1544,6 +1555,7 @@ export const App: React.FC = () => {
         )}
       </Suspense>
 
-    </div>
+      </div>
+    </>
   );
 };
